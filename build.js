@@ -23,20 +23,21 @@ try{
 
 for(let item of build){
 	item={
-		type: null,
+		file_output: null,
 		file: null,
 		language: "ECMASCRIPT3",
 		polyfills: true,
+		type: null,
 		...item,
 	};
 	if(item.type=="google-closure-compiler"){
 		console.log(`Compile ${item.file} to ${item.language}`);
 		let cmd=item.type;
 		cmd+=` --js "${item.file}"`;
-		cmd+=` --js_output_file "build/${item.file}"`;
+		cmd+=` --js_output_file "${item.file_output?item.file_output:("build/"+item.file)}"`;
 		cmd+=` --language_out "${item.language}"`;
 		cmd+=item.polyfills?"":" --rewrite_polyfills false";
-		console.log("COMD:",cmd);
+		console.log("CMD:",cmd);
 		console.log(execSync(cmd).toString("utf-8"));
 	}else{
 		console.log("not allowed type "+item.type);
